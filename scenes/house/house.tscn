@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/house/house.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/dialogue_box/dialogue_box.tscn" id="2_dialogue"]
+[ext_resource type="Texture2D" path="res://art/mock/room_background.svg" id="3_bg"]
+[ext_resource type="Texture2D" path="res://art/mock/player.svg" id="4_player"]
+[ext_resource type="Texture2D" path="res://art/mock/roomie.svg" id="5_roomie"]
+
+[node name="House" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="RoomBackground" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+texture = ExtResource("3_bg")
+
+[node name="Player" type="Sprite2D" parent="."]
+position = Vector2(420, 470)
+texture = ExtResource("4_player")
+
+[node name="Roomie" type="Sprite2D" parent="."]
+position = Vector2(700, 470)
+texture = ExtResource("5_roomie")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="EnergyLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Energy: 100 / 100"
+
+[node name="SleepButton" type="Button" parent="UI"]
+offset_left = 20.0
+offset_top = 56.0
+offset_right = 140.0
+offset_bottom = 88.0
+text = "Dormir"
+
+[node name="SleepSummary" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 96.0
+offset_right = 760.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+autowrap_mode = 3
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("2_dialogue")]

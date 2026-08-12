@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="648" viewBox="0 0 1152 648">
+  <!-- wall -->
+  <rect x="0" y="0" width="1152" height="460" fill="#d8c6a1"/>
+  <!-- floor -->
+  <rect x="0" y="460" width="1152" height="188" fill="#9c6b3f"/>
+  <rect x="0" y="460" width="1152" height="188" fill="#8a5c34" opacity="0.25"/>
+  <!-- floor planks -->
+  <g stroke="#7a4d2a" stroke-width="2" opacity="0.5">
+    <line x1="0" y1="500" x2="1152" y2="500"/>
+    <line x1="0" y1="545" x2="1152" y2="545"/>
+    <line x1="0" y1="590" x2="1152" y2="590"/>
+    <line x1="0" y1="635" x2="1152" y2="635"/>
+  </g>
+  <!-- baseboard -->
+  <rect x="0" y="452" width="1152" height="10" fill="#5c4326"/>
+
+  <!-- window -->
+  <rect x="90" y="90" width="180" height="150" fill="#6fa8c9" stroke="#5c4326" stroke-width="10"/>
+  <line x1="180" y1="90" x2="180" y2="240" stroke="#5c4326" stroke-width="8"/>
+  <line x1="90" y1="165" x2="270" y2="165" stroke="#5c4326" stroke-width="8"/>
+  <rect x="70" y="70" width="220" height="190" fill="none" stroke="#4a3419" stroke-width="6"/>
+
+  <!-- door -->
+  <rect x="960" y="80" width="150" height="380" fill="#6b4226" stroke="#4a3419" stroke-width="8"/>
+  <rect x="978" y="98" width="114" height="344" fill="#7c4e2c"/>
+  <circle cx="1085" cy="270" r="7" fill="#e0c46a"/>
+
+  <!-- table -->
+  <rect x="470" y="380" width="220" height="18" fill="#7c4e2c"/>
+  <rect x="480" y="398" width="16" height="80" fill="#5c3a1e"/>
+  <rect x="654" y="398" width="16" height="80" fill="#5c3a1e"/>
+
+  <!-- cup on the table -->
+  <rect x="555" y="352" width="30" height="28" rx="4" fill="#f4f1ea" stroke="#b9b2a1" stroke-width="2"/>
+  <path d="M585 358 q14 0 14 12 q0 12 -14 12" fill="none" stroke="#b9b2a1" stroke-width="3"/>
+
+  <!-- bed -->
+  <rect x="60" y="360" width="230" height="100" rx="10" fill="#c94f4f"/>
+  <rect x="60" y="360" width="230" height="30" rx="10" fill="#e2e2e2"/>
+  <rect x="70" y="345" width="60" height="34" rx="8" fill="#f7f7f7" stroke="#d8d8d8" stroke-width="2"/>
+  <rect x="55" y="358" width="20" height="105" fill="#5c3a1e"/>
+  <rect x="285" y="358" width="20" height="105" fill="#5c3a1e"/>
+</svg>

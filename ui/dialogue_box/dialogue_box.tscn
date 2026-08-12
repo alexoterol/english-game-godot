@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/dialogue_box/dialogue_box.gd" id="1_script"]
+
+[node name="DialogueBox" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SpeakerLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 400.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 20
+text = "Roomie"
+
+[node name="BodyLabel" type="RichTextLabel" parent="Panel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 44.0
+offset_right = 760.0
+offset_bottom = 160.0
+bbcode_enabled = true
+fit_content = true
+hint_underlined = true
+meta_underlined = true
+
+[node name="AdvanceButton" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 8.0
+offset_right = 760.0
+offset_bottom = 36.0
+text = "Continuar"
