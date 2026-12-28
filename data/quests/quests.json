@@ -1,0 +1,12 @@
+[
+  {
+    "id": "set_the_table",
+    "title": "Poner la mesa",
+    "steps": [
+      { "type": "examine", "target": "table", "text": "Lee la nota de la mesa" },
+      { "type": "learn", "target": "table", "text": "Aprende esa palabra" },
+      { "type": "talk", "target": "roomie_table", "text": "Habla con Roomie" }
+    ],
+    "rewards": { "energy": 20, "familiarity": { "drink": 30, "glass": 30 } }
+  }
+]

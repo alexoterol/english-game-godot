@@ -1,0 +1,8 @@
+[
+  { "speaker": "Roomie", "text": "Is the cup on the table?",
+    "choices": [
+      { "text": "The cup is here.", "next": "good" },
+      { "text": "(Señalar la mesa)", "lang": "es", "next": "good" }
+    ] },
+  { "id": "good", "speaker": "Roomie", "text": "Good! [w=thank_you]Thank you[/w]! The water is good. I drink water here." }
+]

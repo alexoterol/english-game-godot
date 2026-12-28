@@ -1,0 +1,10 @@
+[
+  { "speaker": "Roomie", "text": "Good morning! Are you tired?" },
+  { "speaker": "Roomie", "lang": "es", "text": "Te pregunté si estás cansado: [w=tired]tired[/w].", "teach": ["tired"],
+    "choices": [
+      { "text": "Yes, I am tired.", "next": "tired" },
+      { "text": "No, [w=thank_you]thank you[/w].", "next": "end" },
+      { "text": "(Bostezar)", "lang": "es", "next": "tired" }
+    ] },
+  { "id": "tired", "speaker": "Roomie", "text": "The bed is here. Sleep is good." }
+]

@@ -1,54 +1,356 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=37 format=3]
 
-[ext_resource type="Script" path="res://scenes/house/house.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://ui/dialogue_box/dialogue_box.tscn" id="2_dialogue"]
-[ext_resource type="Texture2D" path="res://art/mock/room_background.svg" id="3_bg"]
-[ext_resource type="Texture2D" path="res://art/mock/player.svg" id="4_player"]
-[ext_resource type="Texture2D" path="res://art/mock/roomie.svg" id="5_roomie"]
+[ext_resource type="Script" path="res://scenes/house/house.gd" id="house"]
+[ext_resource type="PackedScene" path="res://ui/dialogue_box/dialogue_box.tscn" id="dialogue"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://ui/notebook/notebook.tscn" id="notebook"]
+[ext_resource type="Script" path="res://scenes/world/player.gd" id="player"]
+[ext_resource type="Script" path="res://scenes/world/character_sprite.gd" id="character"]
+[ext_resource type="Script" path="res://scenes/world/interactable.gd" id="interactable"]
+[ext_resource type="Texture2D" path="res://art/pixel/room.png" id="room"]
+[ext_resource type="Texture2D" path="res://art/pixel/rug.png" id="rug"]
+[ext_resource type="Texture2D" path="res://art/pixel/ramon.png" id="ramon"]
+[ext_resource type="Texture2D" path="res://art/pixel/roomie.png" id="roomie"]
+[ext_resource type="Texture2D" path="res://art/pixel/bed.png" id="bed"]
+[ext_resource type="Texture2D" path="res://art/pixel/nightstand.png" id="nightstand"]
+[ext_resource type="Texture2D" path="res://art/pixel/desk.png" id="desk"]
+[ext_resource type="Texture2D" path="res://art/pixel/bookshelf.png" id="bookshelf"]
+[ext_resource type="Texture2D" path="res://art/pixel/fridge.png" id="fridge"]
+[ext_resource type="Texture2D" path="res://art/pixel/counter.png" id="counter"]
+[ext_resource type="Texture2D" path="res://art/pixel/suitcase.png" id="suitcase"]
+[ext_resource type="Texture2D" path="res://art/pixel/chair.png" id="chair"]
+[ext_resource type="Texture2D" path="res://art/pixel/table.png" id="table"]
+[ext_resource type="Texture2D" path="res://art/pixel/plant.png" id="plant"]
+
+[sub_resource type="RectangleShape2D" id="wall_Top"]
+size = Vector2(288, 44)
+
+[sub_resource type="RectangleShape2D" id="wall_Bottom"]
+size = Vector2(288, 16)
+
+[sub_resource type="RectangleShape2D" id="wall_Left"]
+size = Vector2(16, 162)
+
+[sub_resource type="RectangleShape2D" id="wall_Right"]
+size = Vector2(16, 162)
+
+[sub_resource type="RectangleShape2D" id="shape_bed"]
+size = Vector2(34, 34)
+
+[sub_resource type="RectangleShape2D" id="shape_nightstand"]
+size = Vector2(16, 12)
+
+[sub_resource type="RectangleShape2D" id="shape_desk"]
+size = Vector2(44, 16)
+
+[sub_resource type="RectangleShape2D" id="shape_bookshelf"]
+size = Vector2(32, 14)
+
+[sub_resource type="RectangleShape2D" id="shape_fridge"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="shape_counter"]
+size = Vector2(32, 12)
+
+[sub_resource type="RectangleShape2D" id="shape_suitcase"]
+size = Vector2(24, 10)
+
+[sub_resource type="RectangleShape2D" id="shape_chair"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="shape_table"]
+size = Vector2(48, 18)
+
+[sub_resource type="RectangleShape2D" id="shape_plant"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="shape_person"]
+size = Vector2(10, 6)
 
 [node name="House" type="Node2D"]
-script = ExtResource("1_script")
+script = ExtResource("house")
 
-[node name="RoomBackground" type="Sprite2D" parent="."]
-position = Vector2(576, 324)
-texture = ExtResource("3_bg")
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(144, 81)
+zoom = Vector2(4, 4)
 
-[node name="Player" type="Sprite2D" parent="."]
-position = Vector2(420, 470)
-texture = ExtResource("4_player")
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("room")
+centered = false
 
-[node name="Roomie" type="Sprite2D" parent="."]
-position = Vector2(700, 470)
-texture = ExtResource("5_roomie")
+[node name="Rug" type="Sprite2D" parent="."]
+position = Vector2(102, 70)
+texture = ExtResource("rug")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(144, 22)
+shape = SubResource("wall_Top")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(144, 170)
+shape = SubResource("wall_Bottom")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-6, 81)
+shape = SubResource("wall_Left")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(294, 81)
+shape = SubResource("wall_Right")
+
+; Everything here is drawn by its Y position: the origin is where it touches the floor.
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Bed" type="StaticBody2D" parent="World"]
+position = Vector2(26, 88)
+
+[node name="Sprite" type="Sprite2D" parent="World/Bed"]
+position = Vector2(0, -25.0)
+texture = ExtResource("bed")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Bed"]
+position = Vector2(0, -17.0)
+shape = SubResource("shape_bed")
+
+[node name="Nightstand" type="StaticBody2D" parent="World"]
+position = Vector2(54, 62)
+
+[node name="Sprite" type="Sprite2D" parent="World/Nightstand"]
+position = Vector2(0, -13.5)
+texture = ExtResource("nightstand")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Nightstand"]
+position = Vector2(0, -6.0)
+shape = SubResource("shape_nightstand")
+
+[node name="Desk" type="StaticBody2D" parent="World"]
+position = Vector2(118, 62)
+
+[node name="Sprite" type="Sprite2D" parent="World/Desk"]
+position = Vector2(0, -14.0)
+texture = ExtResource("desk")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Desk"]
+position = Vector2(0, -8.0)
+shape = SubResource("shape_desk")
+
+[node name="Bookshelf" type="StaticBody2D" parent="World"]
+position = Vector2(178, 58)
+
+[node name="Sprite" type="Sprite2D" parent="World/Bookshelf"]
+position = Vector2(0, -22.0)
+texture = ExtResource("bookshelf")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Bookshelf"]
+position = Vector2(0, -7.0)
+shape = SubResource("shape_bookshelf")
+
+[node name="Fridge" type="StaticBody2D" parent="World"]
+position = Vector2(206, 56)
+
+[node name="Sprite" type="Sprite2D" parent="World/Fridge"]
+position = Vector2(0, -21.0)
+texture = ExtResource("fridge")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Fridge"]
+position = Vector2(0, -6.0)
+shape = SubResource("shape_fridge")
+
+[node name="Counter" type="StaticBody2D" parent="World"]
+position = Vector2(233, 56)
+
+[node name="Sprite" type="Sprite2D" parent="World/Counter"]
+position = Vector2(0, -14.0)
+texture = ExtResource("counter")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Counter"]
+position = Vector2(0, -6.0)
+shape = SubResource("shape_counter")
+
+[node name="Suitcase" type="StaticBody2D" parent="World"]
+position = Vector2(24, 120)
+
+[node name="Sprite" type="Sprite2D" parent="World/Suitcase"]
+position = Vector2(0, -10.0)
+texture = ExtResource("suitcase")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Suitcase"]
+position = Vector2(0, -5.0)
+shape = SubResource("shape_suitcase")
+
+[node name="Chair" type="StaticBody2D" parent="World"]
+position = Vector2(144, 86)
+
+[node name="Sprite" type="Sprite2D" parent="World/Chair"]
+position = Vector2(0, -10.0)
+texture = ExtResource("chair")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Chair"]
+position = Vector2(0, -4.0)
+shape = SubResource("shape_chair")
+
+[node name="Table" type="StaticBody2D" parent="World"]
+position = Vector2(144, 112)
+
+[node name="Sprite" type="Sprite2D" parent="World/Table"]
+position = Vector2(0, -17.0)
+texture = ExtResource("table")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Table"]
+position = Vector2(0, -9.0)
+shape = SubResource("shape_table")
+
+[node name="Plant" type="StaticBody2D" parent="World"]
+position = Vector2(272, 150)
+
+[node name="Sprite" type="Sprite2D" parent="World/Plant"]
+position = Vector2(0, -16.0)
+texture = ExtResource("plant")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Plant"]
+position = Vector2(0, -4.0)
+shape = SubResource("shape_plant")
+
+[node name="Roomie" type="StaticBody2D" parent="World"]
+position = Vector2(202, 102)
+
+[node name="Sprite" type="Sprite2D" parent="World/Roomie"]
+position = Vector2(0, -11)
+texture = ExtResource("roomie")
+hframes = 3
+vframes = 3
+script = ExtResource("character")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Roomie"]
+position = Vector2(0, -3)
+shape = SubResource("shape_person")
+
+[node name="Player" type="CharacterBody2D" parent="World"]
+position = Vector2(180, 102)
+motion_mode = 1
+script = ExtResource("player")
+
+[node name="Sprite" type="Sprite2D" parent="World/Player"]
+position = Vector2(0, -11)
+texture = ExtResource("ramon")
+hframes = 3
+vframes = 3
+script = ExtResource("character")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Player"]
+position = Vector2(0, -3)
+shape = SubResource("shape_person")
+
+[node name="PromptLabel" type="Label" parent="World/Player"]
+z_index = 10
+offset_left = -40.0
+offset_top = -34.0
+offset_right = 280.0
+offset_bottom = -2.0
+scale = Vector2(0.25, 0.25)
+theme_override_constants/outline_size = 10
+theme_override_colors/font_outline_color = Color(0.17, 0.13, 0.21, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="BedSleep" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(52, 76)
+script = ExtResource("interactable")
+id = "bed"
+type = 2
+prompt = "Dormir"
+reach = 16.0
+
+[node name="BedNote" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(26, 96)
+script = ExtResource("interactable")
+id = "bed"
+type = 0
+prompt = "Mirar la cama"
+reach = 14.0
+
+[node name="Desk" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(118, 68)
+script = ExtResource("interactable")
+id = "desk"
+type = 0
+prompt = "Mirar el escritorio"
+reach = 18.0
+
+[node name="Bookshelf" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(178, 64)
+script = ExtResource("interactable")
+id = "bookshelf"
+type = 0
+prompt = "Mirar los libros"
+reach = 15.0
+
+[node name="Fridge" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(206, 62)
+script = ExtResource("interactable")
+id = "fridge"
+type = 0
+prompt = "Mirar la nevera"
+reach = 14.0
+
+[node name="Counter" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(233, 62)
+script = ExtResource("interactable")
+id = "counter"
+type = 0
+prompt = "Mirar el fregadero"
+reach = 15.0
+
+[node name="Door" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(268, 54)
+script = ExtResource("interactable")
+id = "door"
+type = 0
+prompt = "Mirar la puerta"
+reach = 16.0
+
+[node name="Table" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(128, 104)
+script = ExtResource("interactable")
+id = "table"
+type = 0
+prompt = "Mirar la mesa"
+reach = 22.0
+
+[node name="Cup" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(156, 104)
+script = ExtResource("interactable")
+id = "cup"
+type = 0
+prompt = "Mirar la taza"
+reach = 22.0
+
+[node name="Suitcase" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(24, 118)
+script = ExtResource("interactable")
+id = "suitcase"
+type = 0
+prompt = "Mirar mi maleta"
+reach = 20.0
+
+[node name="Roomie" type="Marker2D" parent="Interactables" groups=["interactable"]]
+position = Vector2(202, 102)
+script = ExtResource("interactable")
+id = "roomie"
+type = 1
+prompt = "Hablar"
+reach = 24.0
 
 [node name="UI" type="CanvasLayer" parent="."]
 
-[node name="EnergyLabel" type="Label" parent="UI"]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 280.0
-offset_bottom = 48.0
-theme_override_font_sizes/font_size = 20
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-text = "Energy: 100 / 100"
+[node name="Hud" parent="UI" instance=ExtResource("hud")]
 
-[node name="SleepButton" type="Button" parent="UI"]
-offset_left = 20.0
-offset_top = 56.0
-offset_right = 140.0
-offset_bottom = 88.0
-text = "Dormir"
+[node name="DialogueBox" parent="UI" instance=ExtResource("dialogue")]
 
-[node name="SleepSummary" type="Label" parent="UI"]
-offset_left = 20.0
-offset_top = 96.0
-offset_right = 760.0
-offset_bottom = 160.0
-theme_override_colors/font_color = Color(1, 0.9, 0.6, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-autowrap_mode = 3
-
-[node name="DialogueBox" parent="UI" instance=ExtResource("2_dialogue")]
+[node name="Notebook" parent="UI" instance=ExtResource("notebook")]

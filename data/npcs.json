@@ -1,0 +1,9 @@
+{
+  "roomie": [
+    { "dialogue": "roomie_day1", "once": true },
+    { "dialogue": "roomie_table", "once": true, "if": { "quest_wants_talk": "roomie_table" } },
+    { "dialogue": "roomie_table_waiting", "if": { "quest_active": "set_the_table" } },
+    { "dialogue": "roomie_morning", "once": true, "if": { "day_min": 2 } },
+    { "dialogue": "roomie_idle" }
+  ]
+}

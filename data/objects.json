@@ -1,0 +1,14 @@
+{
+  "table": [{ "speaker": "Nota en la mesa", "lang": "es", "text": "La nota pegada en la mesa dice: [w=table]table[/w]." }],
+  "cup": [{ "speaker": "Nota en la taza", "lang": "es", "text": "Una taza con agua. La nota dice: [en]cup of water[/en]." }],
+  "bed": [{ "speaker": "Nota en la cama", "lang": "es", "text": "Mi cama. La nota dice: [w=bed]bed[/w]. Abajo hay un dibujo de alguien durmiendo: [w=sleep]sleep[/w]." }],
+  "door": [{ "speaker": "Nota en la puerta", "lang": "es", "text": "La nota de la puerta dice: [en]please close the door[/en]." }],
+  "desk": [
+    { "speaker": "Carta en el escritorio", "text": "University of Mathematics." },
+    { "speaker": "Ramón", "lang": "es", "text": "(Se parece mucho a mi idioma... La carta es de mi universidad, de matemáticas: [en]university, mathematics[/en].)" }
+  ],
+  "bookshelf": [{ "speaker": "Nota en el estante", "lang": "es", "text": "Muchos libros, ninguno en español. La nota dice: [en]books[/en]." }],
+  "fridge": [{ "speaker": "Nota en la nevera", "lang": "es", "text": "Hay una botella de jugo de naranja. La nota dice: [w=juice]juice[/w]." }],
+  "counter": [{ "speaker": "Nota en el fregadero", "lang": "es", "text": "Un vaso limpio junto al agua. La nota dice: [w=glass]glass[/w]." }],
+  "suitcase": [{ "speaker": "Ramón", "lang": "es", "text": "(Mi maleta. Mamá le pegó una bandera del Ecuador. Traje dos camisas y cinco cuadernos de cálculo.)" }]
+}

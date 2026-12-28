@@ -1,37 +1,24 @@
 [
-  {
-    "speaker": "Roomie",
-    "text": "¡Buenos días! Bienvenido a la casa nueva. Vamos a practicar un poco de inglés antes de salir.",
-    "teach": []
-  },
-  {
-    "speaker": "Roomie",
-    "text": "Oye, ¿me pasas esa [w=cup]cup[/w]? Digo... la taza, la que está en la mesa.",
-    "teach": ["cup"]
-  },
-  {
-    "speaker": "Roomie",
-    "text": "Gracias. La verdad tengo mucha [w=thirsty]thirsty[/w]... sed. Creo que voy a tomar un poco de [w=water]water[/w].",
-    "teach": ["thirsty", "water"]
-  },
-  {
-    "speaker": "Roomie",
-    "text": "¿Ves? Ya sabes tres palabras. Ahora fíjate en esa [w=door]door[/w] al final del pasillo.",
-    "teach": ["door"]
-  },
-  {
-    "speaker": "Roomie",
-    "text": "Inténtalo: ¿puedes [w=open]open[/w] la puerta? Ábrela y sal a conocer el pueblo.",
-    "teach": ["open"]
-  },
-  {
-    "speaker": "Roomie",
-    "text": "Ya tienes lo básico para sobrevivir por ahí afuera. La gente del pueblo habla casi todo en inglés, así que presta atención — si no reconoces una palabra, vas a verla como '???'. Puedes intentar adivinarla por contexto, aunque eso cuesta más energía que si alguien te la explica directamente, como hice yo.",
-    "teach": []
-  },
-  {
-    "speaker": "Roomie",
-    "text": "Y no lo olvides: cuando te vayas a dormir, tu cabeza sigue trabajando. La energía que te sobre en el día se usa para aprender solita palabras conectadas a las que ya sabes.",
-    "teach": []
-  }
+  { "speaker": "Roomie", "text": "Hey, you are here! Welcome home!" },
+  { "speaker": "Ramón", "lang": "es", "text": "(Me llamo Ramón, soy ecuatoriano y vine a ser matemático. Y no entendí ni una sola palabra.)" },
+  { "speaker": "Roomie", "lang": "es", "text": "¡Ah, perdón, Ramón! Hablo español, no perfecto, pero te explico con palabras simples. [en]Welcome home[/en]: bienvenido a casa.",
+    "teach": ["welcome", "home"] },
+  { "speaker": "Roomie", "lang": "es", "text": "¿Tienes sed? En esta taza hay agua. Taza, [w=cup]cup[/w]. Agua, [w=water]water[/w].",
+    "teach": ["cup", "water"] },
+  { "speaker": "Roomie", "lang": "es", "text": "Repite conmigo: [en]the water is here[/en]. El agua está aquí.",
+    "teach": ["the", "is", "here"] },
+  { "speaker": "Ramón", "lang": "es", "text": "(Si entiendo al menos el 60% de una frase, lo que falta se pone dorado. Hago clic en una palabra dorada, gasto energía y elijo qué significa. Si acierto, la reconoceré en la próxima conversación.)" },
+  { "speaker": "Roomie", "text": "The cup is on the table." },
+  { "speaker": "Roomie", "lang": "es", "text": "Y si quieres dar las gracias: [w=thank_you]thank you[/w].", "teach": ["thank_you"],
+    "choices": [
+      { "text": "[w=thank_you]Thank you[/w]!", "next": "reply" },
+      { "text": "(Sonreír y asentir)", "lang": "es", "next": "quest" }
+    ] },
+  { "id": "reply", "speaker": "Roomie", "text": "You are [w=welcome_reply]welcome[/w]!" },
+  { "speaker": "Ramón", "lang": "es", "text": "(¿Bienvenido? Conozco esa palabra, pero aquí no puede significar eso...)" },
+  { "speaker": "Roomie", "lang": "es", "text": "Ahí [w=welcome_reply]welcome[/w] quiere decir otra cosa: de nada. Depende del contexto.", "teach": ["welcome_reply"] },
+  { "id": "quest", "speaker": "Roomie", "lang": "es", "text": "Pegué notas en inglés por toda la casa. Empieza por la mesa y luego ven a verme.",
+    "effects": { "start_quest": "set_the_table" } },
+  { "speaker": "Roomie", "lang": "es", "text": "Tu examen de inglés para la universidad es en 30 días. Vamos poco a poco. Palabras simples, todos los días." },
+  { "speaker": "Roomie", "lang": "es", "text": "Y duerme bien: por la noche tu cabeza usa la energía que te sobra para asimilar palabras que ya oíste." }
 ]
